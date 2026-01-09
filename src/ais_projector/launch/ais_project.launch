@@ -1,0 +1,10 @@
+<launch>
+    <arg name="camera_id" default="hik1"/>
+    
+    <arg name="enable_visualization" default="true"/>
+
+    <node pkg="ais_projector" type="ais_projection_node.py" name="ais_project_$(arg camera_id)" output="screen">
+        <param name="enable_visualization" value="$(arg enable_visualization)"/>
+    </node>
+    
+    </launch>

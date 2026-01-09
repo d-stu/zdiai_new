@@ -1,0 +1,57 @@
+<launch>
+    <arg name="model_name" default="$(find core_detection)/weights/yolo11s.pt"/>
+    
+    <arg name="conf" default="0.3"/>
+    
+    <arg name="enable_track" default="true"/>
+    
+    <arg name="target_class" default="8"/>
+
+    <arg name="visualize" default="true"/>
+
+
+    <node pkg="core_detection" type="yolov11.py" name="detector_hik1" output="screen">
+        <param name="camera_id" value="hik1"/>
+        <param name="image_topic" value="/hik1/hik_cam_node/hik_camera1"/>
+        
+        <param name="model_name" value="$(arg model_name)"/>
+        <param name="conf" value="$(arg conf)"/>
+        <param name="enable_track" value="$(arg enable_track)"/>
+        <param name="target_class" value="$(arg target_class)"/>
+        <param name="visualize" value="$(arg visualize)"/>
+    </node>
+
+    <node pkg="core_detection" type="yolov11.py" name="detector_hik2" output="screen">
+        <param name="camera_id" value="hik2"/>
+        <param name="image_topic" value="/hik2/hik_cam_node/hik_camera2"/>
+        
+        <param name="model_name" value="$(arg model_name)"/>
+        <param name="conf" value="$(arg conf)"/>
+        <param name="enable_track" value="$(arg enable_track)"/>
+        <param name="target_class" value="$(arg target_class)"/>
+        <param name="visualize" value="$(arg visualize)"/>
+    </node>
+
+    <node pkg="core_detection" type="yolov11.py" name="detector_hik3" output="screen">
+        <param name="camera_id" value="hik3"/>
+        <param name="image_topic" value="/hik3/hik_cam_node/hik_camera3"/>
+        
+        <param name="model_name" value="$(arg model_name)"/>
+        <param name="conf" value="$(arg conf)"/>
+        <param name="enable_track" value="$(arg enable_track)"/>
+        <param name="target_class" value="$(arg target_class)"/>
+        <param name="visualize" value="$(arg visualize)"/>
+    </node>
+
+    <node pkg="core_detection" type="yolov11.py" name="detector_hik4" output="screen">
+        <param name="camera_id" value="hik4"/>
+        <param name="image_topic" value="/hik4/hik_cam_node/hik_camera4"/>
+        
+        <param name="model_name" value="$(arg model_name)"/>
+        <param name="conf" value="$(arg conf)"/>
+        <param name="enable_track" value="$(arg enable_track)"/>
+        <param name="target_class" value="$(arg target_class)"/>
+        <param name="visualize" value="$(arg visualize)"/>
+    </node>
+
+</launch>

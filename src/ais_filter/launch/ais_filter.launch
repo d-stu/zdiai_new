@@ -1,0 +1,15 @@
+<launch>
+    <node pkg="ais_filter" type="ais_filter_node.py" name="ais_filter_node" output="screen">
+        <param name="publish_rate" value="10.0" />
+        
+        <param name="dist_threshold" value="2000.0" />
+        
+        <param name="connection_timeout" value="10.0" /> 
+
+        <param name="time_threshold" value="60.0" />
+        
+        <param name="fov_angle" value="180.0" />
+        
+        <param name="fov_margin" value="20.0" />
+    </node>
+</launch>

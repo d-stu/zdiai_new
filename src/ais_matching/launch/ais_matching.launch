@@ -1,0 +1,20 @@
+<launch>
+    # 参数配置区域 (Arguments)
+    <arg name="camera_id" default="hik1" doc="Camera ID: hik1, hik2, etc." />
+
+    <arg name="mode" default="0" doc="0=Vision-First, 1=AIS-First, 2=Hybrid" />
+
+    <arg name="img_width"  default="5120.0" />
+    <arg name="img_height" default="1440.0" />
+
+    # 节点启动区域 (Nodes)
+    <node pkg="ais_matching" type="ais_matching.py" name="ais_matching_$(arg camera_id)" output="screen">
+        
+        <param name="camera_id"   value="$(arg camera_id)" />
+        <param name="fusion_mode" value="$(arg mode)" />
+        <param name="img_width"   value="$(arg img_width)" />
+        <param name="img_height"  value="$(arg img_height)" />
+        
+    </node>
+
+</launch>
