@@ -1,2 +1,7 @@
 build/
 devel/
+*.pt
+.gitignore
+.gitattributes
+src/core_detection/weights/
+
